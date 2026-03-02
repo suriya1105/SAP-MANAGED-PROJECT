@@ -1,0 +1,53 @@
+managed implementation in class ZBP_R_CIT_EMP_22AD305 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_CIT_EMP_22AD305 alias ZrCitEmp22ad305
+persistent table ZCIT_EMP_22AD305
+extensible
+draft table ZCT_EMP_22D305_D
+etag master LocalLastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   EmpID;
+
+  field ( readonly )
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   EmpID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCIT_EMP_22AD305 corresponding extensible
+  {
+    EmpID = emp_id;
+    FirstName = first_name;
+    LastName = last_name;
+    DateOfJoining = date_of_joining;
+    Gender = gender;
+    Email = email;
+    PhoneNumber = phone_number;
+    Department = department;
+    Designation = designation;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+
+}
